@@ -1,0 +1,13 @@
+event,ms,brew/steam,brewPump,steamPump,thermoblockRequest
+待机,2,idle/idle,0,0,0
+预浸供水,4,pre_infuse/idle,1,0,0
+浸泡,3006,infuse/idle,0,0,0
+萃取,7008,extract/idle,1,0,0
+定时结束,17010,finished/idle,0,0,0
+复位,17012,idle/idle,0,0,0
+蒸汽预热,17014,idle/heating,0,0,1
+模拟到温,17016,idle/ready,0,0,1
+蒸汽运行,17018,idle/steaming,0,1,1
+模拟缺水,17020,empty/empty,0,0,0
+恢复水量,17022,idle/idle,0,0,0
+模拟加热超时,137026,idle/error,0,0,0

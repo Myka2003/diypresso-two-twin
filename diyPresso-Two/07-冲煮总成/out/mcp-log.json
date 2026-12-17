@@ -1,0 +1,25 @@
+{
+  "server": "MCP for Blender",
+  "package": "mcp-for-blender 2.6.5",
+  "protocol": "2025-11-25",
+  "calls": [
+    {
+      "tool": "execute_blender_code",
+      "step": "connect",
+      "sha256": "268283dc3f466be2376921eb38cdb7ac77bde6fd18a87d2d7f855b287ee620f2",
+      "message": "Code executed successfully: 5.1.1 Scene\n"
+    },
+    {
+      "tool": "execute_blender_code",
+      "step": "build",
+      "sha256": "e4ce2a0bd0353cc475d305048c85651aa7f70120870c921ee05e56337df3add2",
+      "message": "Code executed successfully: Registered E61: [0.0, -217.0, 91.0] objects 60\n"
+    },
+    {
+      "tool": "execute_blender_code",
+      "step": "validate",
+      "sha256": "380968e8fa2718b07325fe17ea6e4bf719061f20e8cf99a246164d79213df44b",
+      "message": "Code executed successfully: Info: Saved as \"Two-07-review.blend\"\nVALID registration, NOT fit approval 5.1.1 60\n"
+    }
+  ]
+}

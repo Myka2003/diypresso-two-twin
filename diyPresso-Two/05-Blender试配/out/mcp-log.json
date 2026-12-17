@@ -1,0 +1,25 @@
+{
+  "server": "MCP for Blender",
+  "package": "mcp-for-blender 2.6.5",
+  "protocol": "2025-11-25",
+  "calls": [
+    {
+      "tool": "execute_blender_code",
+      "step": "connect",
+      "sha256": "268283dc3f466be2376921eb38cdb7ac77bde6fd18a87d2d7f855b287ee620f2",
+      "message": "Code executed successfully: 5.1.1 Scene\n"
+    },
+    {
+      "tool": "execute_blender_code",
+      "step": "build",
+      "sha256": "0d8d6d7faec8df67af69cceb674d526835aed5838105f257ba6c604ab9e48534",
+      "message": "Code executed successfully: Two 05 / library created: 111 objects. All dimensions in mm.\n"
+    },
+    {
+      "tool": "execute_blender_code",
+      "step": "validate",
+      "sha256": "cc1e2ff752ed14a8ff501c10c668115537c8c10f4d1cd27f3db95a35da43b2f5",
+      "message": "Code executed successfully: Info: Saved as \"Two-05.blend\"\nVALID 5.1.1 {'RS15': [74.562, 51.1, 28.0], 'MKR': [61.5, 25.0, 1.6], '2020': [20.0, 20.0, 80.0], 'EX5': [54.3, 55.0, 122.0], 'HF': [38.0, 41.0, 97.0], 'CUBE': [20.0, 20.0, 20.0], 'E61': [100.82, 129.5, 162.0]}\n"
+    }
+  ]
+}

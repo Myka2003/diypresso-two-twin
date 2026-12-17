@@ -1,0 +1,5 @@
+# Preserve generated CSV byte sequences (including CRLF and UTF-8 BOM).
+*.csv -text whitespace=cr-at-eol
+# CAD exporters include trailing spaces; preserve exact output and vendor checksums.
+*.step -text -whitespace
+*.stp -text -whitespace

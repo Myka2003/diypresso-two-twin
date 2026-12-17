@@ -1,0 +1,15 @@
+# Local environment, caches and runtime logs
+.local/
+__pycache__/
+*.py[cod]
+*.log
+*.blend1
+*.FCStd1
+.env
+.env.*
+*.pem
+*.key
+
+# Upstream firmware contains populated network configuration fields.
+/diyPresso-Two/refs/firmware-v2.0.0/
+/diyPresso-Two/refs/firmware-v2.0.0.tar.gz

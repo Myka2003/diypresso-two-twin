@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd -- "$(dirname -- "$0")" && pwd)
+envdir="$root/.local/env"
+case "${1:-help}" in
+  view) exec xdg-open "$root/diyPresso-Two/预览.html" ;;
+  parts) exec xdg-open "$root/diyPresso-Two/05-Blender试配/零件试配.html" ;;
+  pair) exec xdg-open "$root/diyPresso-Two/06-双泵联装/双泵联装.html" ;;
+  front) exec xdg-open "$root/diyPresso-Two/07-冲煮总成/接口复核.html" ;;
+  libs) exec bash "$root/src/libraries.sh" ;;
+  help) printf '%s\n' './lab front       07 冲煮头接口复核' './lab pair        06 双泵联装与原位干涉' './lab parts       05 Blender 零件库' './lab view        03 基线装配预览' './lab build       重新建模、检查、导出' './lab libs        安装缺失的 OpenSCAD 库' './lab python ...  运行工程 Python（含 FreeCAD / MuJoCo）' './lab <命令> ...  例如 ./lab pdfinfo 手册.pdf' ; exit ;;
+esac
+if [[ ! -x "$envdir/bin/python3" || "$root/env.nix" -nt "$root/.local/ready" ]]; then
+  mkdir -p "$root/.local"
+  nix-build "$root/env.nix" -o "$envdir" >&2
+  touch "$root/.local/ready"
+fi
+export PATH="$envdir/bin:$PATH"
+export PYTHONNOUSERSITE=1
+export OPENBLAS_NUM_THREADS=1
+case "$1" in
+  build) cd "$root/diyPresso-Two"; bash src/bench.sh; set -- python3 src/generate.py ;;
+esac
+case "$1" in
+  python|python3) export PYTHONPATH="$envdir/freecad-lib" ;;
+esac
+exec "$@"

@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname -- "$0")"
+cache=$(realpath -m ../../.local/two/05-mcp)
+mkdir -p "$cache" out
+if [[ ! -e "$cache/mcp-python/bin/python3" ]]; then
+  nix-build --no-build-output -o "$cache/mcp-python" -E 'let p=import <nixpkgs> {}; in p.python3.withPackages (s: with s; [mcp httpx requests pillow])'
+fi
+if [[ ! -e "$cache/xrun/bin/xvfb-run" ]]; then nix-build '<nixpkgs>' -A xvfb-run -o "$cache/xrun"; fi
+if [[ ! -f "$cache/mcp.whl" ]]; then
+  curl -fsSL --max-time 35 https://files.pythonhosted.org/packages/bf/3e/8344a0f291c5d11af3542caf43de3757b495e7c3095a78ca42e8ef1418e1/mcp_for_blender-2.6.5-py3-none-any.whl -o "$cache/mcp.whl"
+fi
+echo "6dae6727cc8668710daf6bf5fc250897def0c6a38ee08b776ee6beff908ddfa5  $cache/mcp.whl" | sha256sum -c -
+py=$(realpath "$cache/mcp-python")/bin/python3
+run=$(mktemp -d); trap 'rm -rf -- "$run"' EXIT
+"$py" -m zipfile -e "$cache/mcp.whl" "$run"
+# Private loopback, temporary GUI, no host addon installation. Only out/ is writable on the host.
+exec_run=$(realpath "$cache/xrun")/bin/xvfb-run
+blender=$(realpath "$(command -v blender)")
+project=$PWD
+case "${1:-}" in
+  --assembly) project=$(realpath ../06-双泵联装) ;;
+  --front) project=$(realpath ../07-冲煮总成) ;;
+esac
+bwrap --unshare-all --die-with-parent --clearenv --ro-bind /nix/store /nix/store \
+  --ro-bind /run/current-system/sw /run/current-system/sw --ro-bind /etc/fonts /etc/fonts \
+  --ro-bind /bin/sh /bin/sh --ro-bind /usr/bin/env /usr/bin/env --dir /var/tmp --setenv XDG_RUNTIME_DIR /tmp \
+  --ro-bind-try /run/opengl-driver /run/opengl-driver --proc /proc --dev /dev --tmpfs /tmp \
+  --ro-bind "$run" /mcp --ro-bind "$PWD/src" /work/src --ro-bind "$PWD/refs" /work/refs \
+  --ro-bind "$project/src" /work/scene --bind "$project/out" /work/out --chdir /work --setenv HOME /tmp --setenv TMPDIR /tmp \
+  --setenv PATH /run/current-system/sw/bin --setenv LANG C.UTF-8 --setenv PYTHONPATH /mcp \
+  --setenv PYTHONNOUSERSITE 1 --setenv BLENDER_HOST 127.0.0.1 --setenv DISABLE_TELEMETRY true \
+  --setenv LIBGL_ALWAYS_SOFTWARE 1 --setenv BLENDER_MCP_DISABLE_TELEMETRY 1 \
+  "$exec_run" -e /work/out/xvfb.log -a -s '-screen 0 1280x900x24 -nolisten tcp' "$py" /work/src/session.py "$blender" "$@"

@@ -1,0 +1,25 @@
+{
+  "server": "MCP for Blender",
+  "package": "mcp-for-blender 2.6.5",
+  "protocol": "2025-11-25",
+  "calls": [
+    {
+      "tool": "execute_blender_code",
+      "step": "connect",
+      "sha256": "268283dc3f466be2376921eb38cdb7ac77bde6fd18a87d2d7f855b287ee620f2",
+      "message": "Code executed successfully: 5.1.1 Scene\n"
+    },
+    {
+      "tool": "execute_blender_code",
+      "step": "build",
+      "sha256": "c9a737f77754aaa10d5575bda2a7eb2d572578f8e012f2a8bc4858c691ca89ee",
+      "message": "Code executed successfully: 06 assembled 394 objects. Show 06 collection to install covers.\n"
+    },
+    {
+      "tool": "execute_blender_code",
+      "step": "validate",
+      "sha256": "477f88d7f3e043dfee4adeb1092479d60ebbeddc4bbedb2c7bf6b29d1cf61201",
+      "message": "Code executed successfully: Info: Saved as \"Two-06.blend\"\nVALID 06 5.1.1 {'07 EX5': [[-105.15, -50.85], [-190.0, -68.0], [38.5, 93.5]], '08 HF': [[-82.5, 14.5], [-87.75, -49.75], [26.5, 67.5]]}\n"
+    }
+  ]
+}

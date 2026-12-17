@@ -1,0 +1,59 @@
+[
+  {
+    "source": "https://www.diypresso.com/product/copper-boiler-06lt-for-espresso-machines/",
+    "attributes": [
+      "Weight 1,5 kg",
+      "Material Copper",
+      "Volume 0,6 liter",
+      "Dimensions 165mm x 70mm diameter",
+      "Water inlet G 3/8&quot;M",
+      "Water outlet 2x G 3/8&quot;M",
+      "Heating Element 1300W G1&quot; 1/4",
+      "Temperature sensor PT1000 temperature sensor",
+      "Klixon Thermostat 104°C auto reset, brass"
+    ],
+    "sku": [
+      "DP-HW-010"
+    ],
+    "model_files": []
+  },
+  {
+    "source": "https://www.diypresso.com/product/copper-tubes-for-boiler-and-e61-connection/",
+    "attributes": [
+      "Weight 0,25 kg",
+      "Material U-shaped Tube Copper",
+      "Dimensions U-shaped Tube 42mm x 44mm diameter 6mm",
+      "Connections U-shaped Tube G 1/8 &#8211; G 3/8",
+      "Material 45 degree Tube Copper",
+      "Dimensions 45 degree Tube 96mm diameter 12mm",
+      "Connections 45 degree Tube G 3/8 &#8211; G 1/2M"
+    ],
+    "sku": [
+      "DP-HW-012"
+    ],
+    "model_files": []
+  },
+  {
+    "source": "https://www.diypresso.com/product/e61-lever-brewing-group-full-assembly/",
+    "attributes": [
+      "Weight 4,5 kg",
+      "comes with Two bolts M8. Nuts and rings not included"
+    ],
+    "sku": [
+      "DP-HW-001"
+    ],
+    "model_files": []
+  },
+  {
+    "source": "https://www.diypresso.com/product/e61-group-securing-gasket/",
+    "attributes": [
+      "Weight 0,01 kg",
+      "Material unknown",
+      "Thickness 2mm"
+    ],
+    "sku": [
+      "DP-HW-005"
+    ],
+    "model_files": []
+  }
+]
